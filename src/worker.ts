@@ -3,18 +3,18 @@ import { Worker, type Job } from "bullmq";
 
 interface OrderJob {
   orderId: string;
-  /** In rupees. */
-  amount: number;
+  /** In paise. */
+  amountInPaise: number;
 }
 
-async function charge(orderId: string, rupees: number) {
-  console.log(`Order ${orderId}: charging Rs ${rupees}`);
+async function charge(orderId: string, paise: number) {
+  console.log(`Order ${orderId}: charging Rs ${paise / 100}`);
 }
 
 new Worker<OrderJob>(
   "orders",
   async (job: Job<OrderJob>) => {
-    await charge(job.data.orderId, job.data.amount);
+    await charge(job.data.orderId, job.data.amountInPaise);
   },
   { connection: { host: "localhost", port: 6379 } },
 );
