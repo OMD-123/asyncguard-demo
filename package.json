@@ -1,0 +1,14 @@
+{
+  "name": "asyncguard-demo",
+  "private": true,
+  "type": "module",
+  "description": "A tiny BullMQ shop for showing AsyncGuard.",
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "bullmq": "^6.9.0",
+    "typescript": "~5.9.3"
+  }
+}
